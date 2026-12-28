@@ -9,11 +9,24 @@ One adjustable board for Blender: any size, from freshly planed to very old, in 
 | File | What it is |
 |---|---|
 | `Wooden board.blend` | The adjustable board |
-| `Wooden board - Hero.blend` | Three ready-made boards for close-ups |
-| `Wooden board - Standard.blend` | The same boards, for a few metres away |
-| `Wooden board - Background.blend` | The same boards, for filling a scene |
+| `Wooden board - Hero.blend` | Four ready-made boards for close-ups |
+| `Wooden board - Standard.blend` | All six ready-made boards, for a few metres away |
+| `Wooden board - Background.blend` | The same six, for filling a scene |
 
-The ready-made boards are 300 × 100 × 20 mm, 600 × 150 × 25 mm and 1000 × 200 × 25 mm. Names, sizes and origins match in all three files, so you can swap one level for another.
+### Ready-made boards
+
+| Board | Size | Good for | Levels |
+|---|---|---|---|
+| Wooden board | 300 × 100 × 20 mm | Boxes, small furniture | All |
+| Wooden board | 600 × 150 × 25 mm | Furniture | All |
+| Wooden board | 1000 × 200 × 25 mm | Furniture, shelves | All |
+| Riven board | 5 ft × 6 in × ½ in (1524 × 152 × 13 mm) | Older cladding | All |
+| Mill board | 12 ft × 12 in × 1 in (3658 × 305 × 25 mm) | Floors, walls, barns | Standard, Background |
+| Long mill board | 16 ft × 14 in × 1 in (4877 × 356 × 25 mm) | Larger buildings | Standard, Background |
+
+Names, sizes and origins match in every file, so you can swap one level for another. The two mill boards would be millions of faces at Hero, so make those from the adjustable board when you need a close-up.
+
+![The three long boards](images/long-boards.jpg)
 
 ## Settings
 
@@ -25,10 +38,13 @@ Link or append **Wooden board**, then change these on its Geometry Nodes modifie
 | Edge radius | How rounded the edges are |
 | Seed | A different board for each number |
 | Edge wear, Knocks, Cracks, Warp, Tool marks | The board's condition, from 0 to 1 |
+| Saw marks | Straight lines across the grain, left by a water-powered saw. For a freshly milled board, try Saw marks at 0.8 and Tool marks at 0 |
 | Wood, End grain | The two materials |
 | Detail | Hero, Standard or Background |
 
 ![A beam, a wide board, a thin strip and a block](images/sizes.jpg)
+
+![Saw marks on a milled board](images/saw-marks.jpg)
 
 ## Detail levels
 
@@ -37,7 +53,7 @@ Link or append **Wooden board**, then change these on its Geometry Nodes modifie
 | Level | Faces on a 600 × 150 × 25 mm board | Shows |
 |---|---|---|
 | Hero | About 280,000 | Everything |
-| Standard | About 7,000 | Shape, warp, edge wear and larger dents |
+| Standard | About 7,000 | Shape, warp, edge wear and larger dents, but no cracks or saw marks |
 | Background | 90 | Shape and warp |
 
 Hero faces grow with the size of the board, so keep it for boards near the camera. Dents only appear on the two broad faces.
