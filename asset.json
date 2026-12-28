@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.0.0/asset.schema.json",
+  "schema": 1,
+  "name": "wooden-board",
+  "title": "Wooden board",
+  "description": "One adjustable board for Blender.",
+  "version": "1.2.2",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/wooden-board",
+  "blender": {
+    "tested": "5.3"
+  }
+}
