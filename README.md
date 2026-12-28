@@ -14,7 +14,7 @@ One adjustable board for Blender. Make it any size, from a thin strip to a beam,
 1. Download this repository, or just the file you need.
 2. **For an adjustable board,** open `Wooden board.blend`, or append the **Wooden board** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
 3. **For a ready-made board,** append one from the Hero, Standard or Background file.
-4. Replace the two placeholder materials with your own wood.
+4. Replace the two placeholder materials with [Oak wood](https://github.com/StoryUniverseStudio/wood-oak), which is what the pictures here show, or with your own.
 
 Made and tested in Blender 5.3. Older versions haven't been tested.
 
@@ -117,7 +117,7 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 
 ## Textures
 
-None are included. The oak in these pictures was made from the textures below, by [ambientCG](https://ambientcg.com/), released under CC0. Its colours were adjusted.
+None are included. The oak in these pictures is [Oak wood](https://github.com/StoryUniverseStudio/wood-oak), made from the textures below, by [ambientCG](https://ambientcg.com/), released under CC0. Its colours were adjusted.
 
 | Used for | Texture | Original | Also listed at | Download used |
 |---|---|---|---|---|
