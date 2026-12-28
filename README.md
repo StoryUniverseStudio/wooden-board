@@ -115,6 +115,16 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 - **End grain** is laid out for a picture of a whole log end that repeats every 45 cm.
 - Two point attributes, from 0 to 1, are there for your material to use: `wear` for rubbed edges and `cavity` for cracks.
 
+## Rebuilding it
+
+The scripts that make these files are in `source`. From this folder, run:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P source/build.py
+```
+
+Notes for AI agents are in [AGENTS.md](AGENTS.md).
+
 ## Textures
 
 None are included. The oak in these pictures is [Oak wood](https://github.com/StoryUniverseStudio/wood-oak), made from the textures below, by [ambientCG](https://ambientcg.com/), released under CC0. Its colours were adjusted.
@@ -140,6 +150,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.2.1:** build scripts and notes for AI agents
 - **1.2.0:** circular saw marks, adze marks, and three new ready-made pieces
 - **1.1.1:** finer saw marks, new pictures and a fuller readme
 - **1.1.0:** saw marks, mill and riven boards, longer cracks on long boards, and grain that doesn't visibly repeat
