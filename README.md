@@ -4,7 +4,7 @@ One adjustable board for Blender. Make it any size, from a thin strip to a beam,
 
 ![A loose stack of oak boards](images/preview.jpg)
 
-- **Real geometry:** worn edges, dents, cracks, saw marks and warp are modelled, not painted on
+- **Real geometry:** worn edges, dents, cracks, tool marks and warp are modelled, not painted on
 - **Three detail levels:** for 4K close-ups, normal shots and backgrounds
 - **Endless variations:** every Seed number gives a different board
 - **CC0:** free for anything, with no credit needed
@@ -30,7 +30,9 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Cracks | Drying cracks running in from the ends | 0 to 1 |
 | Warp | Cupping, bowing and twisting | 0 to 1 |
 | Tool marks | Shallow marks from a hand plane | 0 to 1 |
-| Saw marks | Lines across the grain from a water-powered saw | 0 to 1 |
+| Saw marks | Straight lines across the grain from a water-powered saw | 0 to 1 |
+| Circular saw marks | Curved lines from a large round blade | 0 to 1 |
+| Adze marks | Shallow scoops on all four long faces, from shaping by hand | 0 to 1 |
 | Wood, End grain | The two materials | |
 | Detail | Hero, Standard or Background | |
 
@@ -42,16 +44,34 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 
 ![New at the back, used in the middle, very old at the front](images/conditions.jpg)
 
-| Look | Edge wear | Knocks | Cracks | Warp | Tool marks | Saw marks |
-|---|---|---|---|---|---|---|
-| Freshly planed | 0.05 | 0 | 0 | 0.05 | 0.6 | 0 |
-| Used (the default) | 0.5 | 0.5 | 0.35 | 0.15 | 0.5 | 0 |
-| Very old | 1 | 1 | 0.95 | 0.6 | 0.2 | 0 |
-| Fresh from a water mill | 0.2 | 0.15 | 0.4 | 0.05 | 0 | 1 |
+| Look | Edge wear | Knocks | Cracks | Warp |
+|---|---|---|---|---|
+| New | 0.05 | 0 | 0 | 0.05 |
+| Used (the default) | 0.5 | 0.5 | 0.35 | 0.15 |
+| Very old | 1 | 1 | 0.95 | 0.6 |
 
-### Saw marks
+### Any tool
 
-![Saw marks across a milled board](images/saw-marks.jpg)
+Set one of these and leave the others at 0. Tool marks starts at 0.5, so turn it down when you use another finish.
+
+| Finish | Setting | Try |
+|---|---|---|
+| Hand plane | Tool marks | 0.6 |
+| Water-powered straight saw | Saw marks | 0.8 to 1 |
+| Circular saw | Circular saw marks | 0.8 to 1 |
+| Adze | Adze marks | 0.8 for a board, 1 for a beam |
+
+**Straight saw**
+
+![Straight saw marks across a board](images/saw-marks.jpg)
+
+**Circular saw**
+
+![Curved saw marks across a board](images/circular-saw-marks.jpg)
+
+**Adze**
+
+![An adzed board in front of a hewn beam](images/adze-marks.jpg)
 
 ## Ready-made boards
 
@@ -61,6 +81,9 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Wooden board | 600 × 150 × 25 mm | Furniture | All |
 | Wooden board | 1000 × 200 × 25 mm | Furniture, shelves | All |
 | Riven board | 5 ft × 6 in × ½ in (1524 × 152 × 13 mm) | Older cladding | All |
+| Adzed board | 600 × 200 × 30 mm | Hand-made furniture, rough floors | All |
+| Circular-sawn board | 600 × 200 × 25 mm | Later milled timber | All |
+| Hewn beam | 8 ft × 8 in × 8 in (2438 × 203 × 203 mm) | Posts, beams, barn frames | Standard, Background |
 | Mill board | 12 ft × 12 in × 1 in (3658 × 305 × 25 mm) | Floors, walls, barns | Standard, Background |
 | Long mill board | 16 ft × 14 in × 1 in (4877 × 356 × 25 mm) | Larger buildings | Standard, Background |
 
@@ -74,17 +97,17 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 
 | Level | File | Faces on a 600 × 150 × 25 mm board | Shows |
 |---|---|---|---|
-| Hero | `Wooden board - Hero.blend` | About 280,000 | Everything |
-| Standard | `Wooden board - Standard.blend` | About 7,000 | Shape, warp, edge wear and larger dents |
+| Hero | `Wooden board - Hero.blend`, and `Wooden board - Hero tool finishes.blend` for the adzed and circular-sawn boards | About 280,000 | Everything |
+| Standard | `Wooden board - Standard.blend` | About 7,000 | Shape, warp, edge wear, adze marks and larger dents |
 | Background | `Wooden board - Background.blend` | 90 | Shape and warp |
 
 ![Close-up at Hero detail](images/close-up.jpg)
 
 ## Good to know
 
-- **Cracks and saw marks only appear at Hero.**
-- **Hero gets heavy on large boards.** A 12 ft mill board would be millions of faces, which is why the mill boards come without it. For a close-up, use Hero on a shorter piece.
-- **Dents only appear on the two broad faces,** so the sides of a square beam stay smooth.
+- **Cracks and both kinds of saw marks only appear at Hero.** Adze marks also show at Standard.
+- **Hero gets heavy on large boards.** A 12 ft mill board would be millions of faces, which is why the mill boards and the hewn beam come without it. For a close-up, use Hero on a shorter piece.
+- **Dents only appear on the two broad faces,** and saw marks do too. Adze marks cover all four long sides.
 
 ## Using your own wood
 
@@ -117,6 +140,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.2.0:** circular saw marks, adze marks, and three new ready-made pieces
 - **1.1.1:** finer saw marks, new pictures and a fuller readme
 - **1.1.0:** saw marks, mill and riven boards, longer cracks on long boards, and grain that doesn't visibly repeat
 - **1.0.0:** first version
