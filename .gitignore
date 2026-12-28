@@ -1,0 +1,7 @@
+# macOS files, created on non-Mac drives
+._*
+.DS_Store
+
+# Blender backups
+*.blend1
+*.blend2
