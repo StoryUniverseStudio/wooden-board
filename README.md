@@ -150,6 +150,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.2.3:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.2.2:** adds asset.json, which lists the version and what this needs
 - **1.2.1:** build scripts and notes for AI agents
 - **1.2.0:** circular saw marks, adze marks, and three new ready-made pieces

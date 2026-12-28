@@ -1,13 +1,22 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.0.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
   "schema": 1,
   "name": "wooden-board",
   "title": "Wooden board",
   "description": "One adjustable board for Blender.",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/wooden-board",
+  "tags": [
+    "beam",
+    "board",
+    "plank",
+    "timber",
+    "wood",
+    "woodworking"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
   "blender": {
     "tested": "5.3"
   }
