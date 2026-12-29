@@ -44,6 +44,7 @@ for name, value in settings.items():
 - **Attributes:** `wear` for rubbed edges and `cavity` for cracks, both on points. Grain runs along U.
 - **Tool marks** (the hand plane) starts at 0.5. Set it to 0 when you use saw or adze marks.
 - **Cracks and saw marks** only show at Hero. Adze marks show at Standard too.
+- **Point spacing** makes Hero lighter. About 2.5 suits a floor seen close up, and 4 a wall. It's added last in the source, so files made with older versions still find their settings.
 - **Hero is heavy on large boards.** Boards over 2 m only come ready-made in Standard and Background.
 - **The Hero boards are split into two files** to stay under GitHub's size limit.
 

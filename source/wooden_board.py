@@ -15,6 +15,7 @@ def build():
     for n,d,tip in(('Edge wear',.5,'Rubbed, softened edges'),('Knocks',.5,'Dents on the broad faces. Hero, and larger ones in Standard'),('Cracks',.35,'Drying cracks from the ends. Hero only'),('Warp',.15,'Cupping, bowing and twisting'),('Tool marks',.5,'Shallow hand-plane marks'),('Saw marks',0.,'Straight lines across the grain, left by a water-powered saw. Hero only'),('Circular saw marks',0.,'Curved lines left by a large round blade. Hero only'),('Adze marks',0.,'Shallow scoops on all four long faces, from shaping by hand')): S(p,n,'Float',d,0,1,'FACTOR',tip)
     p=I.new_panel('Materials'); S(p,'Wood','Material',tip='Long grain, running along U'); S(p,'End grain','Material')
     menu=S(None,'Detail','Menu',tip='Hero for close-ups, Standard for a few metres away, Background for filling a scene')
+    S(None,'Point spacing','Float',1.,1.,8.,tip='Hero only. Raise it on long boards, or when there are many of them. 4 puts the points four times further apart')   # always added last, so files made with older versions still find their settings
     X=0
     def N(t,**k):
         nonlocal X
@@ -54,7 +55,8 @@ def build():
         n=N('GeometryNodeIndexSwitch',data_type='FLOAT'); n.index_switch_items.new(); L(lvl,n.inputs[0]); [put(x,n.inputs[i+1]) for i,x in enumerate(v)]; return n.outputs[0]
     Ln,Wd,Tk=gi['Length'],gi['Width'],gi['Thickness']; hero=pick(1.,0.,0.); mid=pick(1.,1.,0.)
     r=m('MINIMUM',gi['Edge radius'],mul(m('MINIMUM',Tk,Wd),.45)); ke=pick(4.,2.,1.)
-    def axis(S,*st): nm=m('MAXIMUM',m('ROUND',div(sub(S,mul(r,2.)),pick(*st))),1.); return S,nm,add(nm,mul(ke,2.))
+    far=pick(gi['Point spacing'],1.,1.)
+    def axis(S,*st): nm=m('MAXIMUM',m('ROUND',div(sub(S,mul(r,2.)),mul(pick(*st),far))),1.); return S,nm,add(nm,mul(ke,2.))
     ax=[axis(Ln,sub(.0018,mul(m('GREATER_THAN',add(gi['Saw marks'],gi['Circular saw marks']),0.),.0006)),.009,mul(Ln,.25)),axis(Wd,.00042,.0045,1e3),axis(Tk,.0011,.0055,1e3)]
     cu=N('GeometryNodeMeshCube'); L(xyz(Ln,Wd,Tk),cu.inputs['Size'])
     for (s,nm,n),k in zip(ax,('Vertices X','Vertices Y','Vertices Z')): L(add(n,1.),cu.inputs[k])
