@@ -34,6 +34,8 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Circular saw marks | Curved lines from a large round blade | 0 to 1 |
 | Adze marks | Shallow scoops on all four long faces, from shaping by hand | 0 to 1 |
 | Point spacing | Hero only. Raise it on long boards, or when there are many, to keep files small. 4 puts the points four times further apart | 1 to 8 |
+| Taper | Cuts wood away from two neighbouring faces towards the far end, as on a table leg | 0 to 50 cm |
+| Taper start | How far along the board the taper begins | 0 to 10 m |
 | Wood, End grain | The two materials | |
 | Detail | Hero, Standard or Background | |
 
@@ -151,6 +153,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.4.0:** adds Taper and Taper start, for table legs. They are off by default, so the ready-made pieces are the same
 - **1.3.0:** adds Point spacing. At its default of 1, nothing changes, so the ready-made pieces are the same
 - **1.2.3:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.2.2:** adds asset.json, which lists the version and what this needs

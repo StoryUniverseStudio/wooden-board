@@ -15,7 +15,8 @@ def build():
     for n,d,tip in(('Edge wear',.5,'Rubbed, softened edges'),('Knocks',.5,'Dents on the broad faces. Hero, and larger ones in Standard'),('Cracks',.35,'Drying cracks from the ends. Hero only'),('Warp',.15,'Cupping, bowing and twisting'),('Tool marks',.5,'Shallow hand-plane marks'),('Saw marks',0.,'Straight lines across the grain, left by a water-powered saw. Hero only'),('Circular saw marks',0.,'Curved lines left by a large round blade. Hero only'),('Adze marks',0.,'Shallow scoops on all four long faces, from shaping by hand')): S(p,n,'Float',d,0,1,'FACTOR',tip)
     p=I.new_panel('Materials'); S(p,'Wood','Material',tip='Long grain, running along U'); S(p,'End grain','Material')
     menu=S(None,'Detail','Menu',tip='Hero for close-ups, Standard for a few metres away, Background for filling a scene')
-    S(None,'Point spacing','Float',1.,1.,8.,tip='Hero only. Raise it on long boards, or when there are many of them. 4 puts the points four times further apart')   # always added last, so files made with older versions still find their settings
+    S(None,'Point spacing','Float',1.,1.,8.,tip='Hero only. Raise it on long boards, or when there are many of them. 4 puts the points four times further apart')
+    S(None,'Taper','Float',0.,0.,.5,'DISTANCE','Cut away from two neighbouring faces at the far end, as on a table leg. 0 leaves the board straight'); S(None,'Taper start','Float',.12,0.,10.,'DISTANCE','How far along the board the taper begins')   # new settings always go last, so files made with older versions still find theirs
     X=0
     def N(t,**k):
         nonlocal X
@@ -130,7 +131,8 @@ def build():
     for v,i in((h,'Height'),(wear,'Wear'),(m('MAXIMUM',cr,mul(saw,-800.)),'Crack')): L(v,cw.inputs[i])
     nx,ny=div(x,hx),div(y,hy); W=gi['Warp']
     bend=mul(W,add(mul(rnd(11,-1.,1.),Wd,.022,sub(mul(ny,ny),.33)),mul(rnd(12,-1.,1.),Ln,.006,sub(mul(nx,nx),.33)),mul(rnd(13,-1.,1.),Wd,.02,mul(nx,ny))))
-    s2=N('GeometryNodeSetPosition'); L(cw.outputs[0],s2.inputs['Geometry']); L(vm('ADD',scale(nor,cw.outputs['Height']),xyz(0.,0.,bend)),s2.inputs['Offset'])
+    s2=N('GeometryNodeSetPosition'); L(cw.outputs[0],s2.inputs['Geometry']); slim=mul(clampv(div(sub(add(x,hx),gi['Taper start']),m('MAXIMUM',sub(Ln,gi['Taper start']),.001)),0.,1.),m('MINIMUM',gi['Taper'],mul(m('MINIMUM',Wd,Tk),.9)))   # +Y and +Z stay straight
+    L(vm('ADD',scale(nor,cw.outputs['Height']),xyz(0.,mul(slim,div(sub(hy,y),Wd)),add(bend,mul(slim,div(sub(hz,z),Tk))))),s2.inputs['Offset'])
     # grain wraps round the edges without a break; ends get their own piece of log
     sx,sy,sz=sep(side); isend=m('GREATER_THAN',ab(sx),.5); isy=m('GREATER_THAN',ab(sy),.5); down=m('LESS_THAN',sz,-.5); sg=m('SIGN',sy)
     sw=lambda f,A,B:add(mul(sub(1.,f),A),mul(f,B))
