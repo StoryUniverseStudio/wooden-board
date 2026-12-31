@@ -1,23 +1,250 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "wooden-board",
   "title": "Wooden board",
   "description": "One adjustable board for Blender.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/wooden-board",
-  "tags": [
-    "beam",
-    "board",
-    "plank",
-    "timber",
-    "wood",
-    "woodworking"
-  ],
+  "tags": ["beam", "board", "plank", "timber", "wood", "woodworking"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {
+      "id": "wooden-board-300-x-100-x-20",
+      "name": "Wooden board 300 x 100 x 20",
+      "offer": {"kind": "node_group", "name": "Wooden board"},
+      "settings": {"Seed": 1, "Length": 0.3, "Width": 0.1, "Thickness": 0.02}
+    },
+    {
+      "id": "wooden-board-600-x-150-x-25",
+      "name": "Wooden board 600 x 150 x 25",
+      "offer": {"kind": "node_group", "name": "Wooden board"},
+      "settings": {"Seed": 2, "Length": 0.6, "Width": 0.15, "Thickness": 0.025}
+    },
+    {
+      "id": "wooden-board-1000-x-200-x-25",
+      "name": "Wooden board 1000 x 200 x 25",
+      "offer": {"kind": "node_group", "name": "Wooden board"},
+      "settings": {"Seed": 3, "Length": 1.0, "Width": 0.2, "Thickness": 0.025}
+    },
+    {
+      "id": "riven-board-1524-x-152-x-13",
+      "name": "Riven board 1524 x 152 x 13",
+      "offer": {"kind": "node_group", "name": "Wooden board"},
+      "settings": {
+        "Seed": 4,
+        "Length": 1.524,
+        "Width": 0.1524,
+        "Thickness": 0.0127,
+        "Tool marks": 0.0,
+        "Edge wear": 0.6,
+        "Knocks": 0.2,
+        "Warp": 0.3,
+        "Cracks": 0.6
+      }
+    },
+    {
+      "id": "mill-board-3658-x-305-x-25",
+      "name": "Mill board 3658 x 305 x 25",
+      "offer": {"kind": "node_group", "name": "Wooden board"},
+      "settings": {
+        "Seed": 5,
+        "Length": 3.6576,
+        "Width": 0.3048,
+        "Thickness": 0.0254,
+        "Saw marks": 0.8,
+        "Tool marks": 0.0,
+        "Edge wear": 0.25,
+        "Knocks": 0.25
+      }
+    },
+    {
+      "id": "adzed-board-600-x-200-x-30",
+      "name": "Adzed board 600 x 200 x 30",
+      "offer": {"kind": "node_group", "name": "Wooden board"},
+      "settings": {"Seed": 7, "Length": 0.6, "Width": 0.2, "Thickness": 0.03, "Adze marks": 0.8, "Tool marks": 0.0, "Edge wear": 0.5, "Knocks": 0.1}
+    },
+    {
+      "id": "circular-sawn-board-600-x-200-x-25",
+      "name": "Circular-sawn board 600 x 200 x 25",
+      "offer": {"kind": "node_group", "name": "Wooden board"},
+      "settings": {
+        "Seed": 8,
+        "Length": 0.6,
+        "Width": 0.2,
+        "Thickness": 0.025,
+        "Circular saw marks": 1.0,
+        "Tool marks": 0.0,
+        "Edge wear": 0.2,
+        "Knocks": 0.15
+      }
+    },
+    {
+      "id": "hewn-beam-2438-x-203-x-203",
+      "name": "Hewn beam 2438 x 203 x 203",
+      "offer": {"kind": "node_group", "name": "Wooden board"},
+      "settings": {
+        "Seed": 9,
+        "Length": 2.4384,
+        "Width": 0.2032,
+        "Thickness": 0.2032,
+        "Adze marks": 1.0,
+        "Tool marks": 0.0,
+        "Edge wear": 0.7,
+        "Knocks": 0.2,
+        "Edge radius": 0.004,
+        "Cracks": 0.7
+      }
+    },
+    {
+      "id": "long-mill-board-4877-x-356-x-25",
+      "name": "Long mill board 4877 x 356 x 25",
+      "offer": {"kind": "node_group", "name": "Wooden board"},
+      "settings": {
+        "Seed": 6,
+        "Length": 4.8768,
+        "Width": 0.3556,
+        "Thickness": 0.0254,
+        "Saw marks": 0.8,
+        "Tool marks": 0.0,
+        "Edge wear": 0.25,
+        "Knocks": 0.25
+      }
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Wooden board",
+        "kind": "node_group",
+        "file": "Wooden board.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {
+            "name": "Point spacing",
+            "type": "number",
+            "default": 1.0,
+            "min": 1.0,
+            "max": 8.0,
+            "description": "Hero only. Raise it on long boards, or when there are many of them. 4 puts the points four times further apart"
+          },
+          {
+            "name": "Taper",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.5,
+            "description": "Cut away from two neighbouring faces at the far end, as on a table leg. 0 leaves the board straight"
+          },
+          {
+            "name": "Taper start",
+            "type": "number",
+            "unit": "m",
+            "default": 0.12,
+            "min": 0.0,
+            "max": 10.0,
+            "description": "How far along the board the taper begins"
+          },
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.6, "min": 0.02, "max": 10.0, "description": "Along the grain"},
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.15, "min": 0.01, "max": 2.0},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.022, "min": 0.003, "max": 0.5},
+          {
+            "name": "Edge radius",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0016,
+            "min": 0.0002,
+            "max": 0.02,
+            "description": "How rounded the edges are"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different board for each number"},
+          {
+            "name": "Edge wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Rubbed, softened edges"
+          },
+          {
+            "name": "Knocks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Dents on the broad faces. Hero, and larger ones in Standard"
+          },
+          {
+            "name": "Cracks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.35,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Drying cracks from the ends. Hero only"
+          },
+          {
+            "name": "Warp",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.15,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Cupping, bowing and twisting"
+          },
+          {
+            "name": "Tool marks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Shallow hand-plane marks"
+          },
+          {
+            "name": "Saw marks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Straight lines across the grain, left by a water-powered saw. Hero only"
+          },
+          {
+            "name": "Circular saw marks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Curved lines left by a large round blade. Hero only"
+          },
+          {
+            "name": "Adze marks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Shallow scoops on all four long faces, from shaping by hand"
+          }
+        ],
+        "slots": ["Wood", "End grain"],
+        "attributes": ["UVMap", "cavity", "wear"]
+      },
+      {"name": "Wooden board", "kind": "object", "file": "Wooden board.blend"}
+    ]
   }
 }
